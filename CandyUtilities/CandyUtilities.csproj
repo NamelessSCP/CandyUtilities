@@ -17,5 +17,9 @@
         <Reference Include="Mirror" HintPath="$(SL_REFERENCES)\Mirror.dll" />
         <Reference Include="LabApi" HintPath="$(SL_REFERENCES)\LabApi.dll" />
     </ItemGroup>
+    
+    <ItemGroup>
+      <PackageReference Include="Lib.Harmony" Version="2.4.3" />
+    </ItemGroup>
 
 </Project>
