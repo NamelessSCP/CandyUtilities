@@ -1,10 +1,9 @@
 ﻿using HarmonyLib;
-
-namespace CandyUtilities;
-
 using LabApi.Features;
 using LabApi.Loader;
 using LabApi.Loader.Features.Plugins;
+
+namespace CandyUtilities;
 
 public sealed class CandyUtil : Plugin
 {

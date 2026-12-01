@@ -1,7 +1,7 @@
-﻿namespace CandyUtilities;
-
-using InventorySystem.Items.Usables.Scp330;
+﻿using InventorySystem.Items.Usables.Scp330;
 using System.ComponentModel;
+
+namespace CandyUtilities;
 
 public sealed class Translation 
 {

@@ -1,9 +1,8 @@
 ﻿using InventorySystem.Items.Usables.Scp330;
-
-namespace CandyUtilities;
-
 using PlayerRoles;
 using System.ComponentModel;
+
+namespace CandyUtilities;
 
 public sealed class Config
 {
@@ -17,7 +16,7 @@ public sealed class Config
     /// </summary>
     public const int SeverLimitInfinite = -2;
 
-    [Description("Changes the candy weights of the base-game candies")]
+    [Description("Changes the candy weights of the base-game candies in the pool")]
     public Dictionary<CandyKindID, int> CandyWeightAdjustments { get; set; } = new()
     {
         { CandyKindID.None, 0 }
