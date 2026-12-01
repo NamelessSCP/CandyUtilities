@@ -1,10 +1,11 @@
-﻿namespace CandyUtilities;
-
+﻿using HarmonyLib;
 using LabApi.Features;
 using LabApi.Loader;
 using LabApi.Loader.Features.Plugins;
 
-public class CandyUtil : Plugin
+namespace CandyUtilities;
+
+public sealed class CandyUtil : Plugin
 {
     private EventHandler? _eventHandler;
 
@@ -12,9 +13,11 @@ public class CandyUtil : Plugin
 
     public override string Name => "Candy Utilities";
     public override string Author => "@obvEve";
-    public override Version Version => new(2, 1, 1);
+    public override Version Version => new(2, 1, 2);
     public override string Description => "Utils for SCP-330";
     public override Version RequiredApiVersion => LabApiProperties.CurrentVersion;
+
+    public Harmony Harmony { get; } = new("CandyUtils");
 
     public Config Config { get; private set; } = null!;
     public Translation Translation { get; private set; } = null!;
@@ -23,6 +26,8 @@ public class CandyUtil : Plugin
     {
         Instance = this;
         _eventHandler = new EventHandler();
+
+        Harmony.PatchAll();
     }
 
     public override void LoadConfigs()

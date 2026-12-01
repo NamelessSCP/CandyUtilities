@@ -1,18 +1,16 @@
 ﻿using CustomPlayerEffects;
-using Interactables.Interobjects;
 using LabApi.Features.Wrappers;
+using LabApi.Events.Arguments.PlayerEvents;
+using InventorySystem.Items.Usables.Scp330;
+using Random = UnityEngine.Random;
 
 namespace CandyUtilities;
 
-using LabApi.Events.Arguments.PlayerEvents;
-using InventorySystem.Items.Usables.Scp330;
-using UnityEngine;
-
 public class EventHandler
 {
-    private static Config _config => CandyUtil.Instance.Config;
-    private static Translation _translation => CandyUtil.Instance.Translation;
-    
+    private static Config Config => CandyUtil.Instance.Config;
+    private static Translation Translation => CandyUtil.Instance.Translation;
+
     internal EventHandler()
     {
         LabApi.Events.Handlers.PlayerEvents.InteractingScp330 += OnInteraction;
@@ -30,12 +28,12 @@ public class EventHandler
         if (!ev.IsAllowed)
             return;
 
-        if (Random.Range(1, 100) <= _config.PinkChance)
+        if (Random.Range(1, 100) <= Config.PinkChance)
             ev.CandyType = CandyKindID.Pink;
 
-        int maxCandies = _config.SeverCounts.TryGetValue(ev.Player.Role, out int count)
+        int maxCandies = Config.SeverCounts.TryGetValue(ev.Player.Role, out int count)
             ? count
-            : _config.GlobalSeverLimit;
+            : Config.GlobalSeverLimit;
 
         if (maxCandies == Config.SeverLimitDefault)
             return;
@@ -48,12 +46,12 @@ public class EventHandler
         // using ev.AllowPunishment only tells if player has god-mode enabled
         if (ev.Player.HasEffect<SeveredHands>())
         {
-            ValidatedHintSend(ev.Player, _translation.SeveredText, 4);
+            ValidatedHintSend(ev.Player, Translation.SeveredText, 4);
             return;
         }
 
-        string pickupText = _translation.CandyText.TryGetValue(ev.CandyType, out string candy)
-            ? _translation.PickupText.Replace("%type%", candy)
+        string pickupText = Translation.CandyText.TryGetValue(ev.CandyType, out string candy)
+            ? Translation.PickupText.Replace("%type%", candy)
             : string.Empty;
 
         ValidatedHintSend(ev.Player, pickupText, 4);
