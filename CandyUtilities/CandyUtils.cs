@@ -13,7 +13,7 @@ public sealed class CandyUtil : Plugin
 
     public override string Name => "Candy Utilities";
     public override string Author => "@obvEve";
-    public override Version Version => new(2, 1, 2);
+    public override Version Version => new(2, 2, 0);
     public override string Description => "Utils for SCP-330";
     public override Version RequiredApiVersion => LabApiProperties.CurrentVersion;
 
