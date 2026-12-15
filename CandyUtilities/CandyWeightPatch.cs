@@ -16,6 +16,7 @@ internal static class CandyWeightPatch
 
     private static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
     {
+        // TODO: convert to CodeMatcher
         for (int i = 0; i < instructions.Count(); i++)
         {
             if (instructions.ElementAt(i).opcode == OpCodes.Ldfld)
