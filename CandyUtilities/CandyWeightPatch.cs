@@ -8,9 +8,17 @@ namespace CandyUtilities;
 [HarmonyPatch]
 internal static class CandyWeightPatch
 {
+    private static bool Prepare()
+    {
+        // prevent patch if none match
+        // harmony throws if TargetMethods returns empty
+        return CandyUtil.Instance.Config.CandyWeightAdjustments != null && Scp330Candies.Candies.Any(candy => CandyUtil.Instance.Config.CandyWeightAdjustments.ContainsKey(candy.Kind));
+    }
+    
     private static IEnumerable<MethodBase> TargetMethods()
     {
         IEnumerable<ICandy> candies = Scp330Candies.Candies.Where(candy => CandyUtil.Instance.Config.CandyWeightAdjustments.ContainsKey(candy.Kind));
+        // Logger.Debug(string.Join("\n", candies.Select(candy => candy.GetType().FullName)));
         return candies.Select(candy => candy.GetType().GetProperty(nameof(ICandy.SpawnChanceWeight))?.GetGetMethod() ?? throw new NullReferenceException($"Could not find SpawnChanceWeight on {candy.Kind}"));
     }
 

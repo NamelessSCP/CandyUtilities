@@ -13,14 +13,14 @@ public sealed class CandyUtil : Plugin
 
     public override string Name => "Candy Utilities";
     public override string Author => "@obvEve";
-    public override Version Version => new(2, 2, 0, 1);
+    public override Version Version => new(2, 2, 0, 2);
     public override string Description => "Utils for SCP-330";
     public override Version RequiredApiVersion => LabApiProperties.CurrentVersion;
 
-    public Harmony Harmony { get; } = new("CandyUtils");
-
     public Config Config { get; private set; } = null!;
     public Translation Translation { get; private set; } = null!;
+    
+    private Harmony Harmony { get; } = new("CandyUtils");
 
     public override void Enable()
     {

@@ -17,7 +17,7 @@ public sealed class Config
     public const int SeverLimitInfinite = -2;
 
     [Description("Changes the candy weights of the base-game candies in the pool. This is not a % and acts similiarly to a multiplier, 2 being twice as common and 0 never being picked.")]
-    public Dictionary<CandyKindID, int> CandyWeightAdjustments { get; set; } = new()
+    public Dictionary<CandyKindID, int>? CandyWeightAdjustments { get; set; } = new()
     {
         { CandyKindID.None, 0 }
     };
